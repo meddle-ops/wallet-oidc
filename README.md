@@ -101,7 +101,7 @@ A local trial with a throwaway PostgreSQL, a key and a clients file is walked th
 
 One image holds everything the provider needs: the static `wallet-oidc` binary (`/wallet-oidc`), the built login page (`/ui`, so `UI_DIR=/ui`), the licence notices (`/THIRD_PARTY_LICENSES.txt`) and the
 `LICENSE`. It runs as user `65532:65532`, listens on 8080 (public) and 9090 (metrics), and starts `serve`; `migrate` is the same image with another command. It is built from the [`Dockerfile`](Dockerfile)
-and published for `linux/amd64` and `linux/arm64` as `quay.io/meddleware-org/wallet-oidc` and `docker.io/meddleware/wallet-oidc` by [`docker-publish.yml`](.github/workflows/docker-publish.yml) on a `v*` tag
+and published for `linux/amd64` and `linux/arm64` as `quay.io/meddleware/wallet-oidc` and `docker.io/meddleware/wallet-oidc` by [`docker-publish.yml`](.github/workflows/docker-publish.yml) on a `v*` tag
 (a cosign keyless signature, an SPDX SBOM of the image, a CycloneDX SBOM of the crates and build provenance; deploy by the signed digest).
 
 ```bash
@@ -180,7 +180,7 @@ authentication methods, the ID token and its claims, the subject, discovery, the
 Depend on it by git tag (the crate is not published to crates.io):
 
 ```toml
-wallet-siwx = { git = "https://github.com/meddleware-org/wallet-oidc", tag = "v0.0.1" }
+wallet-siwx = { git = "https://github.com/meddleware-hq/wallet-oidc", tag = "v0.0.1" }
 ```
 
 ```rust

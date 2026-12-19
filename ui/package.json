@@ -7,7 +7,7 @@
   "license": "0BSD",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/meddleware-org/wallet-oidc.git",
+    "url": "git+https://github.com/meddleware-hq/wallet-oidc.git",
     "directory": "ui"
   },
   "type": "module",

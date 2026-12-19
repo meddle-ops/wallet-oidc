@@ -12,7 +12,7 @@
   Not triggered: VUE (the page is vanilla TypeScript, no Vue); SITE (not a documentation site); PROXY (nothing is forwarded); SEAL, WAL, CF, SUI and OPS (no Seal,
   Walrus, Worker, Move or real-chain code; the provider reads no chain and builds no transaction, so the SUI_CLIENT rows are the signature rows only); GO; HOST and
   PLATFORM (the Deployment is cited from the workspace manifests and belongs to `docs/audit/workspace-platform-audit.md`).
-**Deployment status:** `0.0.2` released 2026-12-05 (`v0.0.1` was the first image); `config/images.yaml` pins `quay.io/meddleware-org/wallet-oidc:0.0.2`
+**Deployment status:** `0.0.2` released 2026-12-05 (`v0.0.1` was the first image); `config/images.yaml` pins `quay.io/meddleware/wallet-oidc:0.0.2`
   `sha256:349f9203…`, the `auth` overlay names the same digest. Two replicas at `wallet.meddleware.co.uk`, `CHAINS=sui:testnet`, Keycloak federates to it as provider
   `wallet` (stage 8, live 2026-12-05). `main` is `26f0e5c`, one style commit after the tag. Live cluster state was not read for this pass.
 **Review date:** 2026-12-10
@@ -35,7 +35,7 @@
 **Migrations:** sqlx `migrate!` embedded, checksummed (`migrations/0001_init.sql`), run by the suspended `wallet-oidc-migrate` CronJob template
 **Data classes:** public: none; internal: challenges, codes (hashed), assertion ids (minutes); personal (pseudonymous): `oidc.wallets` (chain, address, `sub`), permanent
 **Backups:** `wallet_oidc` is in `services.conf`, so the platform dump and restore drill cover it (drill result not read; FU-0194, FU-0027)
-**Images / base:** `quay.io/meddleware-org/wallet-oidc` (Docker Hub mirror), `0.0.1`, `0.0.2`; `node:26-slim@sha256:0266f6c9…` (page), `rust:1-slim@sha256:391b75c3…` (build),
+**Images / base:** `quay.io/meddleware/wallet-oidc` (Docker Hub mirror), `0.0.1`, `0.0.2`; `node:26-slim@sha256:0266f6c9…` (page), `rust:1-slim@sha256:391b75c3…` (build),
   `gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87…` (runtime), all by digest
 **Runtime user / FS:** 65532; read-only root, no writable mount (`k8s/base/auth/wallet-oidc/deployment.yaml`)   **Deployed by:** `k8s/base/auth/wallet-oidc/` + the `auth` overlay, digest from `config/images.yaml`
 **Build args:** `VERSION`, `VENDOR`, `DESCRIPTION`, `SOURCE_URL`, `DOCUMENTATION_URL`, `IMAGE_URL` (labels only)

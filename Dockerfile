@@ -90,9 +90,9 @@ FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c86
 ARG VERSION=dev
 ARG VENDOR="Meddleware"
 ARG DESCRIPTION="wallet-oidc: an OpenID Connect provider for wallet sign-in (authorization code with PKCE, ES256 ID tokens, opaque wallet subjects)."
-ARG SOURCE_URL="https://github.com/meddleware-org/wallet-oidc"
-ARG DOCUMENTATION_URL="https://github.com/meddleware-org/wallet-oidc#readme"
-ARG IMAGE_URL="https://quay.io/meddleware-org/wallet-oidc"
+ARG SOURCE_URL="https://github.com/meddleware-hq/wallet-oidc"
+ARG DOCUMENTATION_URL="https://github.com/meddleware-hq/wallet-oidc#readme"
+ARG IMAGE_URL="https://quay.io/meddleware/wallet-oidc"
 
 LABEL org.opencontainers.image.title="wallet-oidc" \
       org.opencontainers.image.description="${DESCRIPTION}" \
