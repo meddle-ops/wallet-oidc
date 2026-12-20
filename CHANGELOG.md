@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.0.7] - 2026-12-20
+
+### Fixed
+
+- The release workflow now builds and publishes the image: the push and merge jobs were skipped when the green-CI read made the fallback CI job skip, so 0.0.6 reached no registry. Every job below the fallback has an explicit condition.
+
 ## [0.0.6] - 2026-12-20
 
 ### Changed

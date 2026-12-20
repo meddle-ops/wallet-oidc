@@ -241,7 +241,8 @@ jobs:
   publish-arch:
     name: Push ${{ matrix.arch }} (quay.io + Docker Hub)
     needs: [version, build]
-    if: needs.version.outputs.dry_run != 'true'
+    # Runs when nothing before it failed; the skipped CI fallback above it must not skip this job.
+    if: ${{ !cancelled() && !failure() && (needs.version.outputs.dry_run != 'true') }}
     strategy:
       matrix:
         arch: [amd64, arm64]
@@ -289,7 +290,8 @@ jobs:
   merge-docker-public:
     name: Merge + sign (quay.io + Docker Hub)
     needs: [version, publish-arch, sbom-crates]
-    if: needs.version.outputs.dry_run != 'true'
+    # Runs when nothing before it failed; the skipped CI fallback above it must not skip this job.
+    if: ${{ !cancelled() && !failure() && (needs.version.outputs.dry_run != 'true') }}
     runs-on: ubuntu-latest
     outputs:
       digest: ${{ steps.merge.outputs.digest }}
@@ -456,7 +458,8 @@ jobs:
   merge-dry-run:
     name: Dry run (merge + scan in a local registry)
     needs: [version, build, sbom-crates]
-    if: needs.version.outputs.dry_run == 'true'
+    # Runs when nothing before it failed; the skipped CI fallback above it must not skip this job.
+    if: ${{ !cancelled() && !failure() && (needs.version.outputs.dry_run == 'true') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
