@@ -1,6 +1,23 @@
 # Changelog
 
-## [Unreleased]
+## [0.0.7] - 2026-12-20
+
+### Fixed
+
+- The release workflow now builds and publishes the image: the push and merge jobs were skipped when the green-CI read made the fallback CI job skip, so 0.0.6 reached no registry. Every job below the fallback has an explicit condition.
+
+## [0.0.6] - 2026-12-20
+
+### Changed
+
+- The sign-in page's design tokens and test configuration moved to their latest releases (`@meddleware/design-tokens` 0.1.19, `@meddleware/frontend-config` 0.0.24).
+- GitHub no longer pushes to the private registry.
+
+## [0.0.5] - 2026-12-19
+
+### Changed
+
+- Published from the GitHub organisation `meddleware-hq`: the repository moved, so the release signature, provenance and registry namespace follow. No code change.
 
 ## [0.0.4] - 2026-12-11
 
@@ -57,7 +74,6 @@ Phase 2 of the wallet provider (`docs/DESIGN.md`): the OpenID Connect provider c
 - Tests: one behavioural suite run against both stores (PKCE, redirect exactness, replay and binding, expiry, both client authentication methods, the ID token, the subject, discovery, the JWKS, headers, uniform errors,
   concurrency), the store contract, configuration, the logs, the running server. `scripts/test-postgres.sh` starts a throwaway PostgreSQL with TLS. CI runs PostgreSQL and gates coverage at 90 % of lines.
 - Documents: README, `docs/OPERATIONS.md` (database roles, key generation and rotation, client registration, purge, metrics), `.env.example`.
-
 
 First version: phase 1 of the wallet provider (`docs/DESIGN.md`), the `wallet-siwx` library and the repository scaffold. No provider, login page or image yet.
 

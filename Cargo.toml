@@ -7,11 +7,11 @@ members = ["crates/wallet-siwx", "crates/wallet-oidc"]
 
 # Fields every crate inherits, so one edit bumps the version of all.
 [workspace.package]
-version = "0.0.4"
+version = "0.0.7"
 edition = "2024"
 rust-version = "1.94"
 license = "0BSD"
-repository = "https://github.com/meddleware-org/wallet-oidc"
+repository = "https://github.com/meddleware-hq/wallet-oidc"
 # Never published to crates.io: the provider ships as a container image and the library is consumed by tag.
 publish = false
 

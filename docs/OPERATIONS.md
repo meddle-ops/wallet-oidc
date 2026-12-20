@@ -27,8 +27,8 @@ The release image is described in the README ([Image](../README.md#image)): a st
 
 ```bash
 cosign verify --certificate-oidc-issuer https://token.actions.githubusercontent.com \
-  --certificate-identity-regexp '^https://github.com/meddleware-org/wallet-oidc/\.github/workflows/docker-publish\.yml@refs/tags/v' \
-  quay.io/meddleware-org/wallet-oidc@sha256:<digest>
+  --certificate-identity-regexp '^https://github.com/meddleware-hq/wallet-oidc/\.github/workflows/docker-publish\.yml@refs/tags/v' \
+  quay.io/meddleware/wallet-oidc@sha256:<digest>
 ```
 
 **Running it read-only.** The container writes no file anywhere, so the Deployment and the migration Job use a read-only root file system, drop every capability and mount no writable volume (no `emptyDir`,
