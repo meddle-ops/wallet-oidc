@@ -28,11 +28,11 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "@meddleware/design-tokens": "^0.1.18",
+    "@meddleware/design-tokens": "^0.1.19",
     "@wallet-standard/app": "^1.1.1"
   },
   "devDependencies": {
-    "@meddleware/frontend-config": "^0.0.23",
+    "@meddleware/frontend-config": "^0.0.24",
     "@mysten/wallet-standard": "^0.21.0",
     "@playwright/test": "~1.66.0",
     "@types/node": "~26.6.11",
