@@ -51,5 +51,10 @@
   },
   "browserslist": [
     "extends @meddleware/frontend-config/browserslist-config"
-  ]
+  ],
+  "overrides": {
+    "postcss-html": {
+      "htmlparser2": "^12.0.0"
+    }
+  }
 }
