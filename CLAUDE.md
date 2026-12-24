@@ -55,8 +55,8 @@ podman build --target notices --tag wallet-oidc:notices . && podman run --rm wal
 
 - **Image rules (phase 4).** The binary is static musl on `distroless/static`: no OpenSSL, libc or shell, so FU-0227 (the `cc-debian13` openssl advisories) does not apply. Keep it that way: a dependency that needs a system library
   (native TLS, `libpq`) must not be added. Every base image is pinned by digest (tag and digest move together); the build fails if the binary is dynamic. The container writes nothing (read-only root, no capability): a new feature must not need a writable path.
-  The release publishes with `docker-publish.yml` on a `v*` tag (quay.io and Docker Hub, Trivy scan before the cosign signature); the repository variables `QUAY_NAMESPACE` and `DOCKERHUB_NAMESPACE` and the secrets `QUAY_USERNAME`/`QUAY_TOKEN`,
-  `DOCKERHUB_USERNAME`/`DOCKERHUB_TOKEN` (and the optional `PRIVATE_REGISTRY_*`) are the fleet's. `EXPOSE` names the metrics port 9090 (the provider's default), not an exporter port of another service.
+  The release publishes with `docker-publish.yml` on a `v*` tag (quay.io and Docker Hub, Trivy scan before the cosign signature); the repository variables `QUAY_NAMESPACE`, `DOCKERHUB_NAMESPACE`, `QUAY_USERNAME` and `DOCKERHUB_USERNAME` and the secrets `QUAY_TOKEN`,
+  `DOCKERHUB_TOKEN` are the fleet's; there is no private-registry credential (CI never writes to the private registry, the node fills it). `EXPOSE` names the metrics port 9090 (the provider's default), not an exporter port of another service.
 
 - **The server rebuilds the text.** `verify_signature` takes the stored `Challenge` and only a signature; never accept message text from a client.
 - **The message layout is versioned.** The golden test `message_is_pinned` (`tests/challenge.rs`) fixes the bytes of version 1. A layout change is a new `version` (a new
