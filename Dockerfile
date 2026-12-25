@@ -19,7 +19,7 @@
 
 # ── ui: the login page ───────────────────────────────────────────────────────
 # The page is static files, so this stage runs on the builder's architecture and its output serves every target.
-FROM --platform=$BUILDPLATFORM docker.io/library/node:26-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS ui
+FROM --platform=$BUILDPLATFORM docker.io/library/node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS ui
 # No tool in the build may send telemetry or look for updates.
 ENV DO_NOT_TRACK=1 NPM_CONFIG_UPDATE_NOTIFIER=false NPM_CONFIG_FUND=false NPM_CONFIG_AUDIT=false
 WORKDIR /ui
